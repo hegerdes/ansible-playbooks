@@ -17,7 +17,7 @@
 # ctr run --rm --runc-binary crun --runtime io.containerd.runc.v2 --label module.wasm.image/variant=compat-smart docker.io/wasmedge/example-wasi:latest wasm-example
 
 # K8s config settings for systemd and various container runtimes
-version = 3
+version = 4
 # root = '/var/lib/containerd'
 # state = '/run/containerd'
 # subreaper = true
@@ -224,6 +224,8 @@ imports = ['/etc/containerd/conf.d/*.toml']
 
 [plugins."io.containerd.server.v1.metrics"]
   address = "{{ k8s_containerd_metrics_address_tcp }}"
+
+[plugins."io.containerd.metrics.v1.grpc-prometheus"]
   grpc_histogram = false
 
 {% endif %}
