@@ -78,7 +78,25 @@ k8s_disabled_kernel_modules:
   - binfmt_misc # Support for executing alternate binary formats
 
 # Skip install of these cni plugins
-k8s_cni_plugins_exclude: [static, host-local, dhcp, vrf, sbr, host-device]
+k8s_cni_plugins_exclude:
+  - ./macvlan
+  - ./ipvlan
+  - ./vrf
+  - ./tap
+  - ./tuning
+  - ./host-local
+  - ./ptp
+  - ./static
+  - ./README.md
+  - ./LICENSE
+  - ./dhcp
+  - ./sbr
+  - ./firewall
+  - ./dummy
+  - ./portmap
+  - ./bandwidth
+  - ./vlan
+  - ./host-device
 
 # Send extra headers to GitHub API calls
 k8s_gh_headers: {}

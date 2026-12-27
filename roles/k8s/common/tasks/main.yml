@@ -57,7 +57,6 @@
       - fuse
       - erofs-utils
       - open-iscsi
-      - ipvsadm
       - uidmap
       - auditd
       - dbus

@@ -17,8 +17,8 @@
     dest: /opt/cni/bin
     group: root
     owner: root
-    creates: /opt/cni/bin/bridge
-    exclude: "{{ ['README.md', 'LICENSE'] + k8s_cni_plugins_exclude }}"
+    creates: /opt/cni/bin/loopback
+    exclude: "{{ k8s_cni_plugins_exclude }}"
     remote_src: true
     list_files: true
   retries: 3
