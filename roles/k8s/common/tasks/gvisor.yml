@@ -1,0 +1,24 @@
+---
+# Setup gvisor
+- name: k8s common - gvisor | Install official gvisor
+  ansible.builtin.unarchive:
+    src: "{{ k8s_gvisor_download_url }}"
+    dest: /usr/local/bin
+    creates: /usr/local/bin/runsc
+    remote_src: true
+    list_files: true
+    exclude:
+      - gvisor-bin/checkpointgofer
+      - gvisor-bin/runsc-metric-server
+      - gvisor-bin/runsc-netgofer
+      - gvisor-bin/runsc-fd-parking
+      - gvisor-bin/gvisor-sentry-prewarmer
+      - gvisor-bin/gvisor-proc-umounter
+      - gvisor-bin/gvisor_sentry
+  register: __k8s_gvisor_archive
+  retries: 3
+
+- name: k8s common - gvisor | Test gvisor
+  ansible.builtin.command:
+    cmd: runsc --version
+  changed_when: false

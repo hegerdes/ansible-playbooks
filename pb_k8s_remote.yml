@@ -9,6 +9,7 @@
       ansible.builtin.set_fact:
         __ssh_extra_args: "{{ __ssh_extra_args }}"
         cacheable: yes
+      run_once: true
 
 - name: DNS
   hosts: k8s

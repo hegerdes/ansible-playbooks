@@ -10,7 +10,7 @@
   register: __k8s_crun_extended_archive
   retries: 3
 
-- name: k8s common - crun | Download krun libs
+- name: k8s common - crun | Download libkrunfw
   when: k8s_crun_krun
   ansible.builtin.unarchive:
     src: "{{ k8s_linkrunfw_download_url }}"
@@ -22,7 +22,7 @@
   retries: 3
 
 - name: k8s common - crun | Copy crun files
-  when: __k8s_crun_extended_archive.changed and item.run | default(true)
+  when: __k8s_crun_extended_archive.files is defined and item.run | default(true)
   ansible.builtin.copy:
     src: "{{ item.src }}"
     dest: "{{ item.dest }}"
@@ -38,11 +38,23 @@
       dest: "/usr/crun/lib/{{ __k8s_crun_krunlib_path | basename }}"
       run: "{{ k8s_crun_krun }}"
   vars:
-    __k8s_crun_wasmlib_path: "{{ __k8s_crun_extended_archive.files | select('match', '^wasmlibs/libwasmedge\\.so\\.\\d+\\.\\d+\\.\\d+$') | list | first }}"
-    __k8s_crun_krunlib_path: "{{ __k8s_crun_extended_archive.files | select('match', '^krunlibs/libkrun\\.so\\.\\d+\\.\\d+\\.\\d+$') | list | first }}"
+    __k8s_crun_wasmlib_path: >-
+      {{
+        __k8s_crun_extended_archive.files
+        | select('match', '^wasmlibs/libwasmedge\.so\.[0-9]+(?:\.[0-9]+)+$')
+        | list
+        | first
+      }}
+    __k8s_crun_krunlib_path: >-
+      {{
+        __k8s_crun_extended_archive.files
+        | select('match', '^krunlibs/libkrun\.so\.[0-9]+(?:\.[0-9]+)+$')
+        | list
+        | first
+      }}
 
 - name: k8s common - crun | Create symlink to shared libs and bins
-  when: __k8s_crun_extended_archive.changed and item.run | default(true)
+  when: __k8s_crun_extended_archive.files is defined and item.run | default(true)
   ansible.builtin.file:
     src: "{{ item.src }}"
     dest: "{{ item.dest }}"
@@ -64,10 +76,22 @@
       dest: "/usr/local/bin/krun"
       run: "{{ k8s_crun_krun }}"
   vars:
-    __k8s_crun_wasmlib_path: |
-      {{ __k8s_crun_extended_archive.files | select('match', '^wasmlibs/libwasmedge\\.so\\.\\d+\\.\\d+\\.\\d+$') | list | first | basename
+    __k8s_crun_wasmlib_path: >-
+      {{
+        __k8s_crun_extended_archive.files
+        | select('match', '^wasmlibs/libwasmedge\.so\.[0-9]+(?:\.[0-9]+)+$')
+        | list
+        | first
+        | basename
       }}
-    __k8s_crun_krunlib_path: "{{ __k8s_crun_extended_archive.files | select('match', '^krunlibs/libkrun\\.so\\.\\d+\\.\\d+\\.\\d+$') | list | first | basename }}"
+    __k8s_crun_krunlib_path: >-
+      {{
+        __k8s_crun_extended_archive.files
+        | select('match', '^krunlibs/libkrun\.so\.[0-9]+(?:\.[0-9]+)+$')
+        | list
+        | first
+        | basename
+      }}
 
 - name: k8s common - crun | Add libs to server lib store
   ansible.builtin.lineinfile:
