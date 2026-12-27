@@ -16,7 +16,7 @@ netaddr
 azure-keyvault
 azure-identity
 azure-cli-core
-botocore
+botocore>=1.40.0
 boto3
 azure-mgmt-core
 msal
